@@ -19,17 +19,22 @@
         }
 
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Consolas', 'Courier New', Courier, monospace; }
-        html, body {
+        html {
             max-width: 100%;
-            overflow-x: hidden;
-            overscroll-behavior-y: none;
-            overscroll-behavior: none;
             background-color: var(--bg-main);
             color: var(--text-color);
         }
-        body { padding: 12px; }
+        body {
+            max-width: 100%;
+            overflow-x: clip;
+            overflow-y: auto;
+            touch-action: pan-y;
+            background-color: var(--bg-main);
+            color: var(--text-color);
+            padding: 12px;
+        }
 
-        .container { max-width: 1400px; width: 100%; margin: 0 auto; background: var(--bg-panel); border: 2px solid var(--border-color); border-radius: 6px; padding: 16px; box-shadow: 0 15px 35px rgba(0,0,0,0.8); overflow: hidden; }
+        .container { max-width: 1400px; width: 100%; margin: 0 auto; background: var(--bg-panel); border: 2px solid var(--border-color); border-radius: 6px; padding: 16px; box-shadow: 0 15px 35px rgba(0,0,0,0.8); overflow-x: clip; touch-action: pan-y; }
         
         header { text-align: center; border-bottom: 2px solid var(--border-color); padding-bottom: 15px; margin-bottom: 20px; width: 100%; }
         header h1 { font-size: 2.2rem; letter-spacing: 4px; color: #fff; font-weight: 900; text-shadow: 0 2px 4px rgba(0,0,0,0.8); }
@@ -39,7 +44,7 @@
         .master-grid > * { min-width: 0; max-width: 100%; }
         @media (max-width: 768px) { .master-grid { grid-template-columns: 1fr; } }
         
-        .panel-block { background: var(--bg-strip); padding: 14px; border-radius: 5px; border: 1px solid var(--border-color); position: relative; transition: all 0.3s ease; min-width: 0; max-width: 100%; overflow: hidden; }
+        .panel-block { background: var(--bg-strip); padding: 14px; border-radius: 5px; border: 1px solid var(--border-color); position: relative; transition: all 0.3s ease; min-width: 0; max-width: 100%; overflow-x: clip; }
         .player-controls { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; min-width: 0; width: 100%; }
         audio { width: 100%; max-width: 100%; margin-top: 2px; background: #070a0e; border-radius: 4px; border: 1px solid var(--border-color); }
         
@@ -274,7 +279,7 @@
             max-height: 220px;
             overflow-y: auto;
             overflow-x: hidden;
-            overscroll-behavior: contain;
+            touch-action: pan-y;
             display: flex;
             flex-direction: column;
             gap: 4px;
@@ -282,7 +287,6 @@
             min-width: 0;
             scrollbar-width: thin;
             scrollbar-color: var(--accent-blue) #070a0e;
-            contain: content;
         }
         .playlist-list::-webkit-scrollbar { width: 6px; }
         .playlist-list::-webkit-scrollbar-thumb { background: var(--accent-blue); border-radius: 3px; }
@@ -465,7 +469,7 @@
         .dlms-grid > * { min-width: 0; max-width: 100%; }
         @media (max-width: 950px) { .dlms-grid { grid-template-columns: 1fr; } }
 
-        .channel-card { background: var(--bg-strip); border: 2px solid var(--border-color); border-radius: 6px; padding: 16px; overflow: hidden; min-width: 0; width: 100%; }
+        .channel-card { background: var(--bg-strip); border: 2px solid var(--border-color); border-radius: 6px; padding: 16px; overflow-x: clip; min-width: 0; width: 100%; }
         .ch-l { border-top: 4px solid var(--accent-blue); }
         .ch-r { border-top: 4px solid var(--accent-pink); }
 
@@ -521,7 +525,7 @@
         .eq-header-block { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; border-bottom: 1px solid var(--border-color); padding-bottom: 6px; flex-wrap: wrap; gap: 10px; }
         .eq-title { font-size: 0.75rem; color: #8b9bb4; text-transform: uppercase; letter-spacing: 1px; font-weight: bold; }
         
-        .eq-wrapper { display: flex; gap: 5px; position: relative; height: 200px; padding-top: 5px; overflow-x: auto; scrollbar-width: thin; scrollbar-color: var(--accent-green) #070a0e; }
+        .eq-wrapper { display: flex; gap: 5px; position: relative; height: 200px; padding-top: 5px; overflow-x: auto; touch-action: pan-x pan-y; scrollbar-width: thin; scrollbar-color: var(--accent-green) #070a0e; }
         .eq-wrapper::-webkit-scrollbar { height: 5px; }
         .eq-wrapper::-webkit-scrollbar-thumb { background: var(--accent-green); border-radius: 3px; }
         .eq-sliders { display: flex; justify-content: space-between; height: 150px; flex: 1; gap: 4px; min-width: 550px; }
@@ -955,6 +959,14 @@
     let touchStartY = 0;
     let touchStartX = 0;
 
+    function getPageScrollTop() {
+        return Math.max(
+            window.scrollY || 0,
+            document.documentElement ? document.documentElement.scrollTop : 0,
+            document.body ? document.body.scrollTop : 0
+        );
+    }
+
     function showLockToast(customText) {
         const toast = document.getElementById('lock-toast');
         if (!toast) return;
@@ -975,6 +987,44 @@
         }
     }
 
+    const handleLockedTouchStart = (e) => {
+        if (e.touches && e.touches.length === 1) {
+            touchStartY = e.touches[0].clientY;
+            touchStartX = e.touches[0].clientX;
+        }
+    };
+
+    const handleLockedTouchMove = (e) => {
+        if (!antiExitLockEnabled || !e.touches || e.touches.length !== 1) return;
+
+        // Bebaskan sentuhan pada slider/fader
+        if (e.target && e.target.tagName === 'INPUT' && e.target.type === 'range') {
+            return;
+        }
+
+        const currentY = e.touches[0].clientY;
+        const currentX = e.touches[0].clientX;
+        const deltaY = currentY - touchStartY;
+        const deltaX = currentX - touchStartX;
+
+        // Bebaskan geser menyamping (misalnya 31-band GEQ)
+        if (Math.abs(deltaX) > Math.abs(deltaY)) return;
+
+        // Hanya cegah tarik ke bawah (deltaY > 10) jika halaman benar-benar sudah mentok di atas
+        if (deltaY > 10 && getPageScrollTop() <= 2) {
+            let el = e.target;
+            while (el && el !== document.body && el !== document.documentElement) {
+                if (el.scrollHeight > el.clientHeight && el.scrollTop > 0) {
+                    return;
+                }
+                el = el.parentElement;
+            }
+            if (e.cancelable) {
+                e.preventDefault();
+            }
+        }
+    };
+
     function setAntiExitLock(enable, silent = false) {
         antiExitLockEnabled = Boolean(enable);
         const btn = document.getElementById('btn-lock-exit');
@@ -989,10 +1039,14 @@
             if (!historyGuardPushed) {
                 pushHistoryGuard();
             }
+            document.addEventListener('touchstart', handleLockedTouchStart, { passive: true });
+            document.addEventListener('touchmove', handleLockedTouchMove, { passive: false });
             if (!silent) {
                 showLockToast('🔒 LOCK AKTIF: Tombol Keluar/Back & Tarik Refresh dikunci.');
             }
         } else {
+            document.removeEventListener('touchstart', handleLockedTouchStart);
+            document.removeEventListener('touchmove', handleLockedTouchMove);
             if (!silent) {
                 showLockToast('🔓 LOCK DIBUKA: Anda sekarang bisa keluar / refresh halaman.');
             }
@@ -1017,52 +1071,7 @@
             }
         });
 
-        // 3. Tahan tarik ke bawah (Pull-to-Refresh) saat scroll berada di puncak layar
-        document.addEventListener('touchstart', (e) => {
-            if (e.touches && e.touches.length === 1) {
-                touchStartY = e.touches[0].clientY;
-                touchStartX = e.touches[0].clientX;
-            }
-        }, { passive: true });
-
-        document.addEventListener('touchmove', (e) => {
-            if (!antiExitLockEnabled || !e.touches || e.touches.length !== 1) return;
-
-            // Jangan ganggu penggeseran fader / slider range
-            if (e.target && e.target.tagName === 'INPUT' && e.target.type === 'range') {
-                return;
-            }
-
-            const currentY = e.touches[0].clientY;
-            const currentX = e.touches[0].clientX;
-            const deltaY = currentY - touchStartY;
-            const deltaX = currentX - touchStartX;
-
-            // Izinkan geser horizontal (misalnya pada 31-band GEQ)
-            if (Math.abs(deltaX) > Math.abs(deltaY)) return;
-
-            // Jika menarik ke bawah (deltaY > 0)
-            if (deltaY > 0) {
-                // Cek apakah sentuhan berada di dalam elemen yang sedang di-scroll ke atas (seperti daftar playlist)
-                let el = e.target;
-                while (el && el !== document.body && el !== document.documentElement) {
-                    if (el.scrollHeight > el.clientHeight && el.scrollTop > 0) {
-                        return;
-                    }
-                    el = el.parentElement;
-                }
-
-                // Jika halaman utama sudah di posisi paling atas (0), cegah pull-to-refresh
-                const pageScrollTop = window.scrollY || document.documentElement.scrollTop || document.body.scrollTop || 0;
-                if (pageScrollTop <= 0) {
-                    if (e.cancelable) {
-                        e.preventDefault();
-                    }
-                }
-            }
-        }, { passive: false });
-
-        // 4. Tahan shortcut keyboard refresh/close (F5, Ctrl+R, Ctrl+W) jika pakai keyboard OTG
+        // 3. Tahan shortcut keyboard refresh/close (F5, Ctrl+R, Ctrl+W) jika pakai keyboard OTG
         window.addEventListener('keydown', (e) => {
             if (!antiExitLockEnabled) return;
             const key = (e.key || '').toLowerCase();
@@ -1072,7 +1081,7 @@
             }
         });
 
-        // 5. Sinkronisasi tombol Fullscreen
+        // 4. Sinkronisasi tombol Fullscreen
         const fsBtn = document.getElementById('btn-fullscreen-toggle');
         if (fsBtn) {
             fsBtn.addEventListener('click', async () => {
