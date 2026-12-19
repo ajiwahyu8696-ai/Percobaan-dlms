@@ -819,9 +819,9 @@
                         <div class="vu-bar" id="vu-gr-l" style="height: 8px; flex-direction: row-reverse; gap: 3px;"></div>
                     </div>
                     
-                    <div class="control-row"><label>Threshold</label><input type="range" id="lim-thold-l" min="-20" max="0" step="0.5" value="-1.0"><span class="val-disp" id="lim-thold-disp-l">-1.0 dB</span></div>
-                    <div class="control-row"><label>Attack</label><input type="range" id="lim-atk-l" min="1" max="100" step="1" value="30"><span class="val-disp" id="lim-atk-disp-l">30 ms</span></div>
-                    <div class="control-row"><label>Release</label><input type="range" id="lim-rel-l" min="50" max="1000" step="10" value="500"><span class="val-disp" id="lim-rel-disp-l">500 ms</span></div>
+                    <div class="control-row"><label>Threshold</label><input type="range" id="lim-thold-l" min="-20" max="0" step="0.5" value="-3.0"><span class="val-disp" id="lim-thold-disp-l">-3.0 dB</span></div>
+                    <div class="control-row"><label>Attack</label><input type="range" id="lim-atk-l" min="1" max="100" step="1" value="2"><span class="val-disp" id="lim-atk-disp-l">2 ms</span></div>
+                    <div class="control-row"><label>Release</label><input type="range" id="lim-rel-l" min="50" max="1000" step="10" value="180"><span class="val-disp" id="lim-rel-disp-l">180 ms</span></div>
                     <div class="control-row"><label>Ratio</label><input type="range" id="lim-ratio-l" min="1" max="20" step="0.5" value="20"><span class="val-disp" id="lim-ratio-disp-l">20.0 : 1</span></div>
                 </div>
             </div>
@@ -1812,7 +1812,6 @@
             safeDisconnect(this.filterMuteNode);
             this.eqFilters.forEach(safeDisconnect);
             this.geqFiltersL.forEach(safeDisconnect);
-            safeDisconnect(this.analyser);
 
             this.gainNode.connect(this.phaseNode);
             this.phaseNode.connect(this.spectrumAnalyser);
@@ -1907,8 +1906,8 @@
                 });
             }
 
-            cursor.connect(this.analyser);
-            this.analyser.connect(this.limiter);
+            // Hubungkan langsung ke limiter (analyser membaca output setelah limiter di initSystemAudio)
+            cursor.connect(this.limiter);
         }
 
         applyDspMode(mode) {
@@ -1998,8 +1997,8 @@
             let relNode = document.getElementById(`lim-rel-${this.chKey}`);
             let ratioNode = document.getElementById(`lim-ratio-${this.chKey}`);
             let tholdVal = tholdNode ? parseFloat(tholdNode.value) : 0;
-            let atkVal = atkNode ? parseFloat(atkNode.value) / 1000 : 0.03;
-            let relVal = relNode ? parseFloat(relNode.value) / 1000 : 0.1;
+            let atkVal = atkNode ? parseFloat(atkNode.value) / 1000 : 0.002;
+            let relVal = relNode ? parseFloat(relNode.value) / 1000 : 0.18;
             let ratioVal = ratioNode ? parseFloat(ratioNode.value) : 20;
             
             this.limiter.threshold.setTargetAtTime(tholdVal, t, 0.02);
@@ -2250,8 +2249,9 @@
 
         masterGainNode.connect(splitter);
 
+        // Headroom -3 dB pada penjumlahan L+R untuk Sub agar tidak mudah over/clip
         const lowSumNode = audioCtx.createGain();
-        lowSumNode.gain.setValueAtTime(0.5, audioCtx.currentTime); 
+        lowSumNode.gain.setValueAtTime(0.35, audioCtx.currentTime);
         splitter.connect(lowSumNode, 0);
         splitter.connect(lowSumNode, 1); 
         lowSumNode.connect(nodeL.gainNode);
@@ -2264,6 +2264,9 @@
         routeRFromR.connect(nodeR.gainNode);
         applyChannelRSource(currentSourceR);
 
+        // VU Meter membaca output setelah limiter (secara paralel) tanpa memutus jalur ke merger
+        nodeL.limiter.connect(nodeL.analyser);
+        nodeR.limiter.connect(nodeR.analyser);
         nodeL.limiter.connect(merger, 0, 0);
         nodeR.limiter.connect(merger, 0, 1);
         merger.connect(audioCtx.destination);
