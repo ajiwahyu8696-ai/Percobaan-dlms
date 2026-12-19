@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
     <title>AJI AUDIO LUMAJANG - DLMS HOREG PRO (Unlocked)</title>
     <style>
         :root {
@@ -14,27 +14,32 @@
             --accent-blue: #00ecff;
             --accent-pink: #ff007f;
             --accent-green: #39ff14;
+            --accent-midas: #d4a373;
+            --accent-reverb: #b388ff;
             --led-red: #ff2200;
             --led-orange: #ff9900;
         }
 
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Consolas', 'Courier New', Courier, monospace; }
         html {
-            max-width: 100%;
+            width: 100%;
+            min-height: 100%;
             background-color: var(--bg-main);
             color: var(--text-color);
+            touch-action: auto;
         }
         body {
-            max-width: 100%;
-            overflow-x: clip;
+            width: 100%;
+            min-height: 100%;
+            overflow-x: auto;
             overflow-y: auto;
-            touch-action: pan-y;
+            touch-action: auto;
             background-color: var(--bg-main);
             color: var(--text-color);
             padding: 12px;
         }
 
-        .container { max-width: 1400px; width: 100%; margin: 0 auto; background: var(--bg-panel); border: 2px solid var(--border-color); border-radius: 6px; padding: 16px; box-shadow: 0 15px 35px rgba(0,0,0,0.8); overflow-x: clip; touch-action: pan-y; }
+        .container { max-width: 1400px; width: 100%; margin: 0 auto; background: var(--bg-panel); border: 2px solid var(--border-color); border-radius: 6px; padding: 16px; box-shadow: 0 15px 35px rgba(0,0,0,0.8); overflow: visible; touch-action: auto; }
         
         header { text-align: center; border-bottom: 2px solid var(--border-color); padding-bottom: 15px; margin-bottom: 20px; width: 100%; }
         header h1 { font-size: 2.2rem; letter-spacing: 4px; color: #fff; font-weight: 900; text-shadow: 0 2px 4px rgba(0,0,0,0.8); }
@@ -44,7 +49,7 @@
         .master-grid > * { min-width: 0; max-width: 100%; }
         @media (max-width: 768px) { .master-grid { grid-template-columns: 1fr; } }
         
-        .panel-block { background: var(--bg-strip); padding: 14px; border-radius: 5px; border: 1px solid var(--border-color); position: relative; transition: all 0.3s ease; min-width: 0; max-width: 100%; overflow-x: clip; }
+        .panel-block { background: var(--bg-strip); padding: 14px; border-radius: 5px; border: 1px solid var(--border-color); position: relative; transition: all 0.3s ease; min-width: 0; max-width: 100%; overflow: visible; }
         .player-controls { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; min-width: 0; width: 100%; }
         audio { width: 100%; max-width: 100%; margin-top: 2px; background: #070a0e; border-radius: 4px; border: 1px solid var(--border-color); }
         
@@ -279,7 +284,7 @@
             max-height: 220px;
             overflow-y: auto;
             overflow-x: hidden;
-            touch-action: pan-y;
+            touch-action: auto;
             display: flex;
             flex-direction: column;
             gap: 4px;
@@ -445,6 +450,34 @@
         .btn-echo { background: #071409; border: 1px solid var(--accent-green); color: var(--accent-green); padding: 4px 8px; font-size: 0.75rem; border-radius: 4px; font-weight: bold; }
         .btn-echo.active { background: #1b4d22; color: var(--accent-green); border-color: var(--accent-green); box-shadow: 0 0 8px var(--accent-green); }
 
+        /* MIDAS REVERB BUTTON & PANEL */
+        .btn-reverb { background: #140c24; border: 1px solid var(--accent-reverb); color: var(--accent-reverb); padding: 5px 10px; font-size: 0.72rem; border-radius: 4px; font-weight: bold; }
+        .btn-reverb.active { background: #6200ea; color: #fff; border-color: #d1b3ff; box-shadow: 0 0 10px rgba(179, 136, 255, 0.7); }
+
+        .reverb-midas-panel {
+            border: 1px solid rgba(179, 136, 255, 0.45) !important;
+            background: linear-gradient(180deg, #130e1f 0%, #0b0812 100%) !important;
+            margin-top: 10px;
+            margin-bottom: 12px;
+            padding: 12px;
+            border-radius: 5px;
+            box-shadow: inset 0 0 14px rgba(179, 136, 255, 0.08);
+        }
+        .reverb-midas-panel input[type="range"]::-webkit-slider-thumb {
+            background: var(--accent-reverb) !important;
+            box-shadow: 0 0 6px var(--accent-reverb) !important;
+        }
+        .reverb-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 10px;
+            padding-bottom: 6px;
+            border-bottom: 1px solid rgba(179, 136, 255, 0.25);
+            flex-wrap: wrap;
+        }
+
         .btn-delay-zero {
             background: #23111c;
             border: 1px solid var(--accent-pink);
@@ -469,7 +502,7 @@
         .dlms-grid > * { min-width: 0; max-width: 100%; }
         @media (max-width: 950px) { .dlms-grid { grid-template-columns: 1fr; } }
 
-        .channel-card { background: var(--bg-strip); border: 2px solid var(--border-color); border-radius: 6px; padding: 16px; overflow-x: clip; min-width: 0; width: 100%; }
+        .channel-card { background: var(--bg-strip); border: 2px solid var(--border-color); border-radius: 6px; padding: 16px; overflow: visible; min-width: 0; width: 100%; }
         .ch-l { border-top: 4px solid var(--accent-blue); }
         .ch-r { border-top: 4px solid var(--accent-pink); }
 
@@ -525,7 +558,7 @@
         .eq-header-block { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; border-bottom: 1px solid var(--border-color); padding-bottom: 6px; flex-wrap: wrap; gap: 10px; }
         .eq-title { font-size: 0.75rem; color: #8b9bb4; text-transform: uppercase; letter-spacing: 1px; font-weight: bold; }
         
-        .eq-wrapper { display: flex; gap: 5px; position: relative; height: 200px; padding-top: 5px; overflow-x: auto; touch-action: pan-x pan-y; scrollbar-width: thin; scrollbar-color: var(--accent-green) #070a0e; }
+        .eq-wrapper { display: flex; gap: 5px; position: relative; height: 200px; padding-top: 5px; overflow-x: auto; touch-action: auto; scrollbar-width: thin; scrollbar-color: var(--accent-green) #070a0e; }
         .eq-wrapper::-webkit-scrollbar { height: 5px; }
         .eq-wrapper::-webkit-scrollbar-thumb { background: var(--accent-green); border-radius: 3px; }
         .eq-sliders { display: flex; justify-content: space-between; height: 150px; flex: 1; gap: 4px; min-width: 550px; }
@@ -613,7 +646,7 @@
 <div class="container" id="main-app" style="filter: blur(5px); pointer-events: none; transition: filter 0.5s ease;">
     <header>
         <h1>AJI AUDIO LUMAJANG</h1>
-        <p>Digital Loudspeaker Management System Matrix • Core Engine Horeg 4BAND PEQ & 31BAND GEQ (UNLOCKED)</p>
+        <p>Digital Loudspeaker Management System Matrix • Core Engine Horeg 4BAND PEQ, 31BAND GEQ & Midas Reverb</p>
     </header>
 
     <div class="master-grid">
@@ -629,7 +662,6 @@
             <label style="font-weight: bold; color: #fff;">AUDIO & VIDEO TRACK INPUT MANAGEMENT (UNLIMITED / 400+ PLAYLIST)</label>
             <div class="player-controls">
                 <div class="file-picker-row">
-                    <!-- TANPA ATRIBUT ACCEPT AGAR ANDROID MEMBUKA FILE MANAGER (MULTI-SELECT / PILIH SEMUA) -->
                     <input type="file" id="audio-file" multiple style="display: none;">
                     <input type="file" id="audio-folder" webkitdirectory directory multiple style="display: none;">
 
@@ -638,7 +670,6 @@
                     <button type="button" id="btn-prev-track" class="btn-pl-ctrl" title="Lagu Sebelumnya">⏮ PREV</button>
                     <button type="button" id="btn-next-track" class="btn-pl-ctrl" title="Lagu Berikutnya">NEXT ⏭</button>
 
-                    <!-- MODE PEMUTARAN LENGKAP: SEKALI PUTAR | LOOP | URUT -->
                     <div class="playmode-group" role="group" aria-label="Mode Pemutaran Playlist">
                         <button type="button" class="btn-playmode" data-playmode="sekali" title="Putar 1 lagu sekali lalu berhenti">1X SEKALI PUTAR</button>
                         <button type="button" class="btn-playmode" data-playmode="loop" title="Ulangi 1 lagu terus-menerus">🔁 LOOP</button>
@@ -647,7 +678,6 @@
                 </div>
                 <audio id="audio-player" controls></audio>
 
-                <!-- DAFTAR PLAYLIST LAGU INTERAKTIF (KAPASITAS 400+ LAGU + RUNNING TEXT) -->
                 <div class="playlist-box">
                     <div class="playlist-header">
                         <span class="playlist-title" id="playlist-count-label">PLAYLIST LAGU (0 TRACK) • MODE: URUT</span>
@@ -837,7 +867,6 @@
                 <div class="channel-spec" id="ch-r-spec-badge">MID / HIGH (SRC: R)</div>
             </div>
 
-            <!-- PEMILIH SUMBER INPUT CHANNEL R (R, L, ATAU L+R) -->
             <div class="source-routing-box">
                 <span class="source-routing-label">🎛️ SUMBER INPUT CH R:</span>
                 <div class="source-btn-group">
@@ -860,7 +889,6 @@
             </div>
             <div class="control-row"><label>Fader Gain</label><input type="range" id="gain-r" min="-40" max="12" step="0.5" value="0"><span class="val-disp" id="gain-disp-r">0.0 dB</span></div>
             
-            <!-- TIME DELAY DIKUNCI PERSIS DI 0.0 MS SEBELUM DIATUR -->
             <div class="control-row with-reset panel-block delay-highlight">
                 <label style="color: var(--accent-pink); font-weight: bold;">TIME DELAY</label>
                 <input type="range" id="delay-r" min="0" max="50" step="0.1" value="0" autocomplete="off">
@@ -878,6 +906,42 @@
                 <label style="color: #a3ff94; font-size:0.75rem;">Echo Wet</label>
                 <input type="range" id="echo-wet-r" min="0" max="100" step="1" value="50">
                 <span class="val-disp" id="echo-wet-disp" style="color: #a3ff94; font-size:0.75rem;">50 %</span>
+            </div>
+
+            <!-- MIDAS-STYLE REVERB FX PANEL (CHANNEL R) -->
+            <div id="panel-reverb-r" class="panel-block reverb-midas-panel">
+                <div class="reverb-header">
+                    <label style="color: var(--accent-reverb); font-weight: bold; font-size: 0.78rem;">✨ MIDAS REVERB FX (CH R)</label>
+                    <div style="display: flex; gap: 6px; align-items: center;">
+                        <select id="reverb-mode-r" style="width: 110px; border-color: rgba(179, 136, 255, 0.5); color: #e2d1ff; background: #090612;">
+                            <option value="hall" selected>HALL</option>
+                            <option value="plate">PLATE</option>
+                            <option value="room">ROOM</option>
+                            <option value="vintage">VINTAGE</option>
+                        </select>
+                        <button type="button" class="btn-reverb" id="btn-reverb-toggle-r">OFF</button>
+                    </div>
+                </div>
+                <div class="control-row">
+                    <label style="color: #d1b3ff; font-size: 0.74rem;">Pre-Delay</label>
+                    <input type="range" id="reverb-predelay-r" min="0" max="150" step="1" value="25">
+                    <span class="val-disp" id="reverb-predelay-disp-r" style="color: #d1b3ff; font-size: 0.78rem;">25 ms</span>
+                </div>
+                <div class="control-row">
+                    <label style="color: #d1b3ff; font-size: 0.74rem;">Decay Time</label>
+                    <input type="range" id="reverb-decay-r" min="0.3" max="6.0" step="0.1" value="2.2">
+                    <span class="val-disp" id="reverb-decay-disp-r" style="color: #d1b3ff; font-size: 0.78rem;">2.2 s</span>
+                </div>
+                <div class="control-row">
+                    <label style="color: #d1b3ff; font-size: 0.74rem;">Hi-Damp</label>
+                    <input type="range" id="reverb-damp-r" min="1000" max="12000" step="100" value="4800">
+                    <span class="val-disp" id="reverb-damp-disp-r" style="color: #d1b3ff; font-size: 0.78rem;">4.8 kHz</span>
+                </div>
+                <div class="control-row" style="margin-bottom: 0;">
+                    <label style="color: #e2d1ff; font-size: 0.74rem;">Reverb Wet</label>
+                    <input type="range" id="reverb-wet-r" min="0" max="100" step="1" value="35">
+                    <span class="val-disp" id="reverb-wet-disp-r" style="color: #e2d1ff; font-size: 0.78rem;">35 %</span>
+                </div>
             </div>
 
             <div class="control-row class-crossover-row panel-block filter-highlight with-mute">
@@ -995,10 +1059,11 @@
     };
 
     const handleLockedTouchMove = (e) => {
+        // Bebaskan pinch-to-zoom (2+ jari) dan saat lock mati
         if (!antiExitLockEnabled || !e.touches || e.touches.length !== 1) return;
 
-        // Bebaskan sentuhan pada slider/fader
-        if (e.target && e.target.tagName === 'INPUT' && e.target.type === 'range') {
+        // Bebaskan sentuhan pada slider/fader dan select
+        if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT')) {
             return;
         }
 
@@ -1007,11 +1072,13 @@
         const deltaY = currentY - touchStartY;
         const deltaX = currentX - touchStartX;
 
-        // Bebaskan geser menyamping (misalnya 31-band GEQ)
-        if (Math.abs(deltaX) > Math.abs(deltaY)) return;
+        // Bebaskan geser menyamping / diagonal agar bisa pan kiri-kanan saat zoomed in
+        if (Math.abs(deltaX) > Math.abs(deltaY) * 0.6) return;
 
-        // Hanya cegah tarik ke bawah (deltaY > 10) jika halaman benar-benar sudah mentok di atas
-        if (deltaY > 10 && getPageScrollTop() <= 2) {
+        // Hanya cegah tarik ke bawah (pull-to-refresh) jika halaman benar-benar di paling atas
+        const vv = window.visualViewport;
+        const isZoomed = vv && vv.scale > 1.05;
+        if (!isZoomed && deltaY > 12 && getPageScrollTop() <= 2) {
             let el = e.target;
             while (el && el !== document.body && el !== document.documentElement) {
                 if (el.scrollHeight > el.clientHeight && el.scrollTop > 0) {
@@ -1054,7 +1121,6 @@
     }
 
     function setupAntiExitAndPullRefresh() {
-        // 1. Tahan tombol Back / geser kembali HP
         window.addEventListener('popstate', () => {
             if (antiExitLockEnabled) {
                 pushHistoryGuard();
@@ -1062,7 +1128,6 @@
             }
         });
 
-        // 2. Tahan penutupan tab / reload browser
         window.addEventListener('beforeunload', (e) => {
             if (antiExitLockEnabled) {
                 e.preventDefault();
@@ -1071,7 +1136,6 @@
             }
         });
 
-        // 3. Tahan shortcut keyboard refresh/close (F5, Ctrl+R, Ctrl+W) jika pakai keyboard OTG
         window.addEventListener('keydown', (e) => {
             if (!antiExitLockEnabled) return;
             const key = (e.key || '').toLowerCase();
@@ -1081,7 +1145,6 @@
             }
         });
 
-        // 4. Sinkronisasi tombol Fullscreen
         const fsBtn = document.getElementById('btn-fullscreen-toggle');
         if (fsBtn) {
             fsBtn.addEventListener('click', async () => {
@@ -1128,12 +1191,10 @@
     let currentMode = "off";
     let currentSourceR = "R";
 
-    // STATE PLAYLIST KAPASITAS TINGGI (400+ LAGU) - LAZY BLOB URL UNTUK HEMAT RAM
     let playlistTracks = [];
     let currentTrackIndex = -1;
     let activeBlobUrl = null;
     let playlistSearchQuery = "";
-    // Mode pemutaran: 'sekali' (1x putar lalu stop) | 'loop' (ulang 1 lagu) | 'urut' (putar berurutan)
     let playlistPlayMode = "urut";
 
     const ALLOWED_MEDIA_EXT = /\.(mp3|webm|opus|ogg|wav|flac|m4a|aac|mp4|mkv|avi|mov|3gp)$/i;
@@ -1141,7 +1202,7 @@
 
     const muteState = {
         l: { ch: false, hpfByp: false, hpfMute: false, lpfByp: false, lpfMute: false, eq: false, geq: false, phase: false, limMute: false },
-        r: { ch: false, hpfByp: false, hpfMute: false, lpfByp: false, lpfMute: false, eq: false, phase: false, echo: false, limMute: false }
+        r: { ch: false, hpfByp: false, hpfMute: false, lpfByp: false, lpfMute: false, eq: false, phase: false, echo: false, reverb: false, limMute: false }
     };
 
     let audioCtx = null, audioSource = null, masterGainNode = null, nodeL = null, nodeR = null;
@@ -1151,6 +1212,79 @@
     const clipTimers = {}; 
 
     const calculateGain = (db) => Math.pow(10, db / 20);
+
+    // GENERATOR IMPULSE RESPONSE REVERB ALA MIXER MIDAS (HALL / PLATE / ROOM / VINTAGE)
+    function createMidasImpulseResponse(ctx, mode, decaySec) {
+        const sampleRate = ctx.sampleRate;
+        const duration = Math.max(0.3, Math.min(decaySec, 6.5));
+        const length = Math.floor(sampleRate * duration);
+        const impulse = ctx.createBuffer(2, length, sampleRate);
+
+        let curvePower = 2.8;
+        let densityMod = 1.0;
+        let earlyReflectionGain = 0.35;
+
+        if (mode === 'plate') {
+            curvePower = 2.1;
+            densityMod = 1.4;
+            earlyReflectionGain = 0.5;
+        } else if (mode === 'room') {
+            curvePower = 3.4;
+            densityMod = 0.9;
+            earlyReflectionGain = 0.65;
+        } else if (mode === 'vintage') {
+            curvePower = 2.4;
+            densityMod = 1.1;
+            earlyReflectionGain = 0.4;
+        } else {
+            // hall
+            curvePower = 2.7;
+            densityMod = 1.0;
+            earlyReflectionGain = 0.3;
+        }
+
+        const erTimesMs = mode === 'room'
+            ? [7, 13, 19, 27, 35, 43]
+            : [11, 23, 37, 53, 71, 97];
+
+        for (let ch = 0; ch < 2; ch++) {
+            const channelData = impulse.getChannelData(ch);
+            // Smooth onset untuk karakter hall/plate yang lembut
+            const attackSamples = Math.floor(sampleRate * (mode === 'plate' ? 0.008 : 0.022));
+
+            let lpState = 0;
+            for (let i = 0; i < length; i++) {
+                const t = i / length;
+                const env = Math.pow(1 - t, curvePower * densityMod);
+                const attackEnv = i < attackSamples ? (i / attackSamples) : 1.0;
+
+                // White noise yang dihaluskan untuk ekor reverb creamy khas Midas
+                let noise = Math.random() * 2 - 1;
+                if (mode === 'vintage') {
+                    // Sedikit saturasi/kehangatan analog
+                    noise = Math.tanh(noise * 1.4);
+                    lpState = lpState * 0.45 + noise * 0.55;
+                    noise = lpState;
+                } else if (mode === 'hall') {
+                    lpState = lpState * 0.25 + noise * 0.75;
+                    noise = lpState;
+                }
+
+                channelData[i] = noise * env * attackEnv * 0.65;
+            }
+
+            // Early reflections untuk dimensi ruang stereo yang nyata
+            erTimesMs.forEach((ms, idx) => {
+                const offset = ch === 0 ? ms : ms + 4 + (idx % 3);
+                const sampleIdx = Math.floor((offset / 1000) * sampleRate);
+                if (sampleIdx < length) {
+                    const sign = (idx + ch) % 2 === 0 ? 1 : -1;
+                    channelData[sampleIdx] += sign * earlyReflectionGain * Math.pow(0.75, idx);
+                }
+            });
+        }
+        return impulse;
+    }
 
     function enforceZeroTimeDelayDefault() {
         const delaySlider = document.getElementById('delay-r');
@@ -1183,7 +1317,6 @@
         renderPlaylistUI();
     }
 
-    // HITUNG JARAK TEKS BERJALAN OTOMATIS AGAR JUDUL PANJANG TERBACA LENGKAP TANPA MELEBARKAN KOTAK
     function updatePlaylistMarquees() {
         const wraps = document.querySelectorAll('.playlist-marquee-wrap');
         wraps.forEach((wrap) => {
@@ -1315,7 +1448,6 @@
 
     const audioPlayer = document.getElementById('audio-player');
 
-    // RENDER PLAYLIST CEPAT DENGAN DOCUMENTFRAGMENT (LANCAR UNTUK 400+ LAGU)
     function renderPlaylistUI() {
         const listEl = document.getElementById('playlist-list');
         const countEl = document.getElementById('playlist-count-label');
@@ -1403,7 +1535,6 @@
             if (isFromFolder) {
                 return f.type.startsWith('audio/') || f.type.startsWith('video/') || ALLOWED_MEDIA_EXT.test(f.name);
             }
-            // Saat memilih banyak lewat File Manager Android, f.type sering kosong ("")
             if (NON_MEDIA_EXT.test(f.name)) return false;
             return true;
         });
@@ -1489,7 +1620,6 @@
         renderPlaylistUI();
     }
 
-    // FUNGSI ROUTING INPUT CHANNEL R (R ONLY, L ONLY, ATAU L+R)
     function applyChannelRSource(srcMode) {
         currentSourceR = srcMode;
 
@@ -1523,19 +1653,27 @@
             this.type = type;
             this.chKey = type.toLowerCase();
 
-            // 1. Gain & Polarity/Phase Invert (180 deg)
             this.gainNode = this.ctx.createGain();
             this.phaseNode = this.ctx.createGain();
             this.phaseNode.gain.value = 1.0;
             this.currentGainVal = 1.0;
 
-            // 2. Time Delay & Echo Nodes (khusus Channel R, di-bypass penuh saat 0 ms / OFF)
             this.delayNode = null;
             this.echoDelayNode = null;
             this.echoFeedbackNode = null;
             this.echoDryNode = null;
             this.echoWetNode = null;
             this.echoMergeNode = null;
+
+            // Midas-style Reverb nodes (khusus Channel R)
+            this.reverbPreDelayNode = null;
+            this.reverbConvolverNode = null;
+            this.reverbDampFilter = null;
+            this.reverbDryNode = null;
+            this.reverbWetNode = null;
+            this.reverbMergeNode = null;
+            this.lastReverbMode = null;
+            this.lastReverbDecay = null;
 
             if (this.type === 'R') {
                 this.delayNode = this.ctx.createDelay(1.0);
@@ -1551,13 +1689,26 @@
                 this.echoWetNode.gain.value = 0.0;
                 this.echoMergeNode = this.ctx.createGain();
                 this.echoMergeNode.gain.value = 1.0;
+
+                // Setup Reverb Midas
+                this.reverbPreDelayNode = this.ctx.createDelay(0.25);
+                this.reverbPreDelayNode.delayTime.value = 0.025;
+                this.reverbConvolverNode = this.ctx.createConvolver();
+                this.reverbDampFilter = this.ctx.createBiquadFilter();
+                this.reverbDampFilter.type = 'lowpass';
+                this.reverbDampFilter.frequency.value = 4800;
+                this.reverbDryNode = this.ctx.createGain();
+                this.reverbDryNode.gain.value = 1.0;
+                this.reverbWetNode = this.ctx.createGain();
+                this.reverbWetNode.gain.value = 0.0;
+                this.reverbMergeNode = this.ctx.createGain();
+                this.reverbMergeNode.gain.value = 1.0;
+                this.updateReverbBuffer('hall', 2.2);
             }
 
-            // 3. Sub Bass Mode Filter (hanya disambungkan saat mode aktif)
             this.modeFilter = this.ctx.createBiquadFilter();
             this.modeFilter.type = "peaking";
 
-            // 4. Crossover Filters (4-stage HPF + 4-stage LPF, HANYA disambungkan sesuai slope aktif!)
             this.hpfStages = [
                 this.ctx.createBiquadFilter(),
                 this.ctx.createBiquadFilter(),
@@ -1574,11 +1725,9 @@
             ];
             this.lpfStages.forEach(f => { f.type = 'lowpass'; });
 
-            // Gain khusus untuk MUTE filter tanpa memutar frekuensi ke 0 Hz (bebas filter ringing)
             this.filterMuteNode = this.ctx.createGain();
             this.filterMuteNode.gain.value = 1.0;
 
-            // 5. EQ Banks (hanya band dengan gain != 0 dB yang masuk jalur sinyal -> nol ringing!)
             this.eqFilters = [];
             this.geqFiltersL = [];
 
@@ -1612,7 +1761,6 @@
                 });
             }
 
-            // 6. Analyser & Limiter Output
             this.limiter = this.ctx.createDynamicsCompressor();
             this.limiter.knee.value = 0;
 
@@ -1626,7 +1774,16 @@
             this.rebuildSignalChain();
         }
 
-        // MEMBANGUN ULANG JALUR SINYAL SECARA DINAMIS (TRUE BYPASS UNTUK NODE TIDAK TERPAKAI)
+        updateReverbBuffer(mode, decaySec) {
+            if (!this.reverbConvolverNode || !this.ctx) return;
+            if (this.lastReverbMode === mode && Math.abs((this.lastReverbDecay || 0) - decaySec) < 0.05) {
+                return;
+            }
+            this.lastReverbMode = mode;
+            this.lastReverbDecay = decaySec;
+            this.reverbConvolverNode.buffer = createMidasImpulseResponse(this.ctx, mode, decaySec);
+        }
+
         rebuildSignalChain() {
             if (!this.ctx) return;
 
@@ -1643,6 +1800,12 @@
             safeDisconnect(this.echoDryNode);
             safeDisconnect(this.echoWetNode);
             safeDisconnect(this.echoMergeNode);
+            safeDisconnect(this.reverbPreDelayNode);
+            safeDisconnect(this.reverbConvolverNode);
+            safeDisconnect(this.reverbDampFilter);
+            safeDisconnect(this.reverbDryNode);
+            safeDisconnect(this.reverbWetNode);
+            safeDisconnect(this.reverbMergeNode);
             safeDisconnect(this.modeFilter);
             this.hpfStages.forEach(safeDisconnect);
             this.lpfStages.forEach(safeDisconnect);
@@ -1674,6 +1837,18 @@
                     this.echoDryNode.connect(this.echoMergeNode);
                     this.echoWetNode.connect(this.echoMergeNode);
                     cursor = this.echoMergeNode;
+                }
+
+                // True bypass untuk Midas Reverb
+                if (muteState.r.reverb && this.reverbConvolverNode && this.reverbMergeNode) {
+                    cursor.connect(this.reverbDryNode);
+                    cursor.connect(this.reverbPreDelayNode);
+                    this.reverbPreDelayNode.connect(this.reverbConvolverNode);
+                    this.reverbConvolverNode.connect(this.reverbDampFilter);
+                    this.reverbDampFilter.connect(this.reverbWetNode);
+                    this.reverbDryNode.connect(this.reverbMergeNode);
+                    this.reverbWetNode.connect(this.reverbMergeNode);
+                    cursor = this.reverbMergeNode;
                 }
             }
 
@@ -1912,6 +2087,31 @@
                 this.rebuildSignalChain();
             }
         }
+
+        updateReverb(rebuildBuffer = false) {
+            if (!this.ctx || this.type !== 'R') return;
+            const t = this.ctx.currentTime;
+            const mode = document.getElementById('reverb-mode-r')?.value || 'hall';
+            const preDelayMs = parseFloat(document.getElementById('reverb-predelay-r')?.value) || 0;
+            const decaySec = parseFloat(document.getElementById('reverb-decay-r')?.value) || 2.2;
+            const dampHz = parseFloat(document.getElementById('reverb-damp-r')?.value) || 4800;
+            const wetVal = (parseFloat(document.getElementById('reverb-wet-r')?.value) || 0) / 100;
+
+            if (rebuildBuffer) {
+                this.updateReverbBuffer(mode, decaySec);
+            }
+
+            if (this.reverbPreDelayNode) {
+                this.reverbPreDelayNode.delayTime.setTargetAtTime(preDelayMs / 1000, t, 0.02);
+            }
+            if (this.reverbDampFilter) {
+                this.reverbDampFilter.frequency.setTargetAtTime(dampHz, t, 0.02);
+            }
+            if (this.reverbWetNode) {
+                this.reverbWetNode.gain.setTargetAtTime(muteState.r.reverb ? wetVal : 0, t, 0.02);
+            }
+            this.rebuildSignalChain();
+        }
     }
 
     function handleCanvasResize() {
@@ -2135,6 +2335,7 @@
         }
         nodeR.updateCrossover(parseInt(document.getElementById('hpf-r').value), parseInt(document.getElementById('lpf-r').value), document.getElementById('slope-r').value);
         nodeR.updateEcho();
+        nodeR.updateReverb(true);
         nodeR.updateLimiterHardware();
         nodeR.updateEQGains();
     }
@@ -2419,7 +2620,6 @@
             if(nodeR) { nodeR.currentGainVal = calculateGain(v); if (!muteState.r.ch) nodeR.gainNode.gain.setTargetAtTime(nodeR.currentGainVal, audioCtx.currentTime, 0.02); }
         });
 
-        // TIME DELAY: otomatis sambungkan DelayNode hanya saat > 0 ms, dan bypass total saat 0 ms
         let prevDelayZero = true;
         document.getElementById('delay-r').addEventListener('input', (e) => {
             let v = parseFloat(e.target.value) || 0;
@@ -2444,6 +2644,40 @@
         });
         document.getElementById('echo-wet-r').addEventListener('input', (e) => {
             document.getElementById('echo-wet-disp').innerText = e.target.value + " %"; if(nodeR) nodeR.updateEcho();
+        });
+
+        // LISTENER MIDAS REVERB FX (CH R)
+        const reverbToggleBtn = document.getElementById('btn-reverb-toggle-r');
+        if (reverbToggleBtn) {
+            reverbToggleBtn.addEventListener('click', () => {
+                muteState.r.reverb = !muteState.r.reverb;
+                reverbToggleBtn.classList.toggle('active', muteState.r.reverb);
+                reverbToggleBtn.innerText = muteState.r.reverb ? 'ON' : 'OFF';
+                if (nodeR) nodeR.updateReverb(true);
+            });
+        }
+
+        document.getElementById('reverb-mode-r').addEventListener('change', () => {
+            if (nodeR) nodeR.updateReverb(true);
+        });
+        document.getElementById('reverb-predelay-r').addEventListener('input', (e) => {
+            document.getElementById('reverb-predelay-disp-r').innerText = e.target.value + " ms";
+            if (nodeR) nodeR.updateReverb(false);
+        });
+        document.getElementById('reverb-decay-r').addEventListener('input', (e) => {
+            document.getElementById('reverb-decay-disp-r').innerText = parseFloat(e.target.value).toFixed(1) + " s";
+        });
+        document.getElementById('reverb-decay-r').addEventListener('change', () => {
+            if (nodeR) nodeR.updateReverb(true);
+        });
+        document.getElementById('reverb-damp-r').addEventListener('input', (e) => {
+            const hz = parseFloat(e.target.value);
+            document.getElementById('reverb-damp-disp-r').innerText = (hz / 1000).toFixed(1) + " kHz";
+            if (nodeR) nodeR.updateReverb(false);
+        });
+        document.getElementById('reverb-wet-r').addEventListener('input', (e) => {
+            document.getElementById('reverb-wet-disp-r').innerText = e.target.value + " %";
+            if (nodeR) nodeR.updateReverb(false);
         });
 
         ['l', 'r'].forEach(ch => {
@@ -2524,7 +2758,6 @@
             if (nodeR) nodeR.updateEQGains();
         });
 
-        // EVENT INPUT MULTI-FILE & FOLDER UNTUK 400+ LAGU
         const audioFileInput = document.getElementById('audio-file');
         const audioFolderInput = document.getElementById('audio-folder');
 
@@ -2581,7 +2814,6 @@
             clearAllPlaylist();
         });
 
-        // LOGIKA AKHIR LAGU SESUAI MODE: SEKALI PUTAR | LOOP | URUT
         audioPlayer.addEventListener('ended', () => {
             if (playlistTracks.length === 0) return;
 
@@ -2635,6 +2867,12 @@
                     delay: document.getElementById('delay-r').value,
                     echoFeedback: document.getElementById('echo-feedback-r').value,
                     echoWet: document.getElementById('echo-wet-r').value,
+                    reverbOn: muteState.r.reverb,
+                    reverbMode: document.getElementById('reverb-mode-r').value,
+                    reverbPreDelay: document.getElementById('reverb-predelay-r').value,
+                    reverbDecay: document.getElementById('reverb-decay-r').value,
+                    reverbDamp: document.getElementById('reverb-damp-r').value,
+                    reverbWet: document.getElementById('reverb-wet-r').value,
                     hpf: document.getElementById('hpf-r').value,
                     lpf: document.getElementById('lpf-r').value,
                     slope: document.getElementById('slope-r').value,
@@ -2737,6 +2975,32 @@
                 document.getElementById('echo-disp-r').innerText = data.r.echoFeedback + " %";
                 document.getElementById('echo-wet-r').value = data.r.echoWet;
                 document.getElementById('echo-wet-disp').innerText = data.r.echoWet + " %";
+
+                // Restore Midas Reverb
+                muteState.r.reverb = Boolean(data.r.reverbOn);
+                const rBtn = document.getElementById('btn-reverb-toggle-r');
+                if (rBtn) {
+                    rBtn.classList.toggle('active', muteState.r.reverb);
+                    rBtn.innerText = muteState.r.reverb ? 'ON' : 'OFF';
+                }
+                if (data.r.reverbMode) document.getElementById('reverb-mode-r').value = data.r.reverbMode;
+                if (data.r.reverbPreDelay !== undefined) {
+                    document.getElementById('reverb-predelay-r').value = data.r.reverbPreDelay;
+                    document.getElementById('reverb-predelay-disp-r').innerText = data.r.reverbPreDelay + " ms";
+                }
+                if (data.r.reverbDecay !== undefined) {
+                    document.getElementById('reverb-decay-r').value = data.r.reverbDecay;
+                    document.getElementById('reverb-decay-disp-r').innerText = parseFloat(data.r.reverbDecay).toFixed(1) + " s";
+                }
+                if (data.r.reverbDamp !== undefined) {
+                    document.getElementById('reverb-damp-r').value = data.r.reverbDamp;
+                    document.getElementById('reverb-damp-disp-r').innerText = (parseFloat(data.r.reverbDamp) / 1000).toFixed(1) + " kHz";
+                }
+                if (data.r.reverbWet !== undefined) {
+                    document.getElementById('reverb-wet-r').value = data.r.reverbWet;
+                    document.getElementById('reverb-wet-disp-r').innerText = data.r.reverbWet + " %";
+                }
+
                 document.getElementById('hpf-r').value = data.r.hpf;
                 document.getElementById('hpf-input-r').value = data.r.hpf;
                 document.getElementById('lpf-r').value = data.r.lpf;
